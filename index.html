@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="eu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mekanismoak eta Makinak - Online Ikastaroa</title>
+    <style>
+        :root {
+            --primary: #2178C7;
+            --primary-dark: #1a5fa3;
+            --primary-light: #e6f0ff;
+            --secondary: #f56547;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-400: #ced4da;
+            --gray-500: #adb5bd;
+            --gray-600: #6c757d;
+            --gray-700: #495057;
+            --gray-800: #343a40;
+            --gray-900: #212529;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+            --box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --box-shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #fff;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* ============ HEADER ============ */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* ============ SIDEBAR & LAYOUT ============ */
+        .container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: var(--gray-100);
+            padding: 2rem 0;
+            border-right: 1px solid var(--gray-300);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            position: sticky;
+            top: 80px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            padding: 0.75rem 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-item {
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-left: 3px solid transparent;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .sidebar-item:hover {
+            background: var(--gray-200);
+            color: var(--primary);
+        }
+
+        .sidebar-item.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem 2rem;
+        }
+
+        .main-content > * + * {
+            margin-top: 2rem;
+        }
+
+        /* ============ SECTIONS ============ */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ TYPOGRAPHY ============ */
+        h1 {
+            font-size: 2.2rem;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.6rem;
+            color: var(--gray-800);
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.75rem;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: var(--gray-800);
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        strong {
+            color: var(--gray-800);
+            font-weight: 600;
+        }
+
+        /* ============ CARDS & BOXES ============ */
+        .learning-card {
+            background: white;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .learning-card:hover {
+            box-shadow: var(--box-shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .info-box {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: var(--primary-dark);
+        }
+
+        .example-box {
+            background: #f0f8ff;
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+        }
+
+        .example-box strong {
+            color: var(--primary-dark);
+        }
+
+        .success-box {
+            background: #f0fde4;
+            border-left: 4px solid var(--success);
+            padding: 1.25rem;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+        }
+
+        .success-box p {
+            color: #27ae60;
+            margin: 0;
+        }
+
+        /* ============ LISTS ============ */
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.95rem;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 120, 199, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--gray-200);
+            color: var(--gray-800);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-300);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        /* ============ FORMS ============ */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(33, 120, 199, 0.1);
+        }
+
+        /* ============ PROGRESS BAR ============ */
+        .progress-container {
+            margin-bottom: 2rem;
+        }
+
+        .progress-label {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--gray-200);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ============ QUIZ & EXERCISES ============ */
+        .exercise-question {
+            background: white;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--gray-800);
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background: var(--gray-100);
+            border-color: var(--primary);
+        }
+
+        .option input[type="radio"] {
+            width: auto;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            background: var(--primary-light);
+            border-color: var(--primary);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .feedback {
+            padding: 0.75rem;
+            margin-top: 0.75rem;
+            border-radius: var(--border-radius);
+            font-size: 0.95rem;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #dc3545;
+            border-left: 4px solid #dc3545;
+        }
+
+        /* ============ TABLE ============ */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--gray-300);
+            color: var(--text-light);
+        }
+
+        tr:hover {
+            background: var(--gray-100);
+        }
+
+        /* ============ CODE/FORMULA ============ */
+        code {
+            background: var(--gray-100);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .formula-box {
+            background: var(--gray-100);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+            font-size: 1.1rem;
+            font-family: 'Courier New', monospace;
+            color: var(--gray-800);
+            overflow-x: auto;
+        }
+
+        /* ============ TABS ============ */
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid var(--gray-300);
+            margin-bottom: 1.5rem;
+            gap: 0;
+        }
+
+        .tab-button {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray-600);
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .tab-button:hover {
+            color: var(--primary);
+        }
+
+        .tab-button.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ============ ACCORDION ============ */
+        .accordion-item {
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 1rem;
+            background: var(--gray-100);
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .accordion-header:hover {
+            background: var(--gray-200);
+        }
+
+        .accordion-icon {
+            transition: var(--transition);
+        }
+
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 1000px;
+            padding: 1rem;
+        }
+
+        /* ============ IMAGES ============ */
+        .image-container {
+            margin: 2rem 0;
+            text-align: center;
+        }
+
+        .course-image {
+            max-width: 60%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            display: block;
+            margin: 1rem auto;
+        }
+
+        .image-caption {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-top: 0.75rem;
+            font-style: italic;
+        }
+
+        .image-credit {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .image-credit a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .image-credit a:hover {
+            text-decoration: underline;
+        }
+
+        .license-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--gray-300);
+            color: var(--gray-800);
+            padding: 1rem 2rem;
+            font-size: 0.85rem;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        body {
+            padding-bottom: 80px;
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .example-item {
+            text-align: center;
+            background: white;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+
+        .example-item:hover {
+            box-shadow: var(--box-shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .example-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .example-label {
+            font-weight: 600;
+            color: var(--gray-800);
+            margin: 0;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                max-height: none;
+                position: relative;
+                top: 0;
+                border-right: none;
+                border-bottom: 1px solid var(--gray-300);
+                display: flex;
+                overflow-x: auto;
+                padding: 1rem 0;
+            }
+
+            .sidebar-section {
+                margin-bottom: 0;
+                margin-right: 2rem;
+                white-space: nowrap;
+            }
+
+            .main-content {
+                padding: 2rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 0 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .main-content {
+                padding: 1.5rem 1rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            td, th {
+                padding: 0.6rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-container">
+        <div>
+            <div class="header-title">Mekanismoak eta Makinak</div>
+            <div class="header-subtitle">Bigarren Hezkuntzako Ikasleentzako Online Ikastaro Interaktiboa</div>
+        </div>
+        
+    </div>
+</header>
+
+<div class="container">
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <div class="sidebar-title">Oinarriak</div>
+            <div class="sidebar-item active" onclick="showSection('intro')">Sarrera</div>
+            <div class="sidebar-item" onclick="showSection('definitions')">Funtsezko definizioak</div>
+            <div class="sidebar-item" onclick="showSection('machine-parts')">Makinaren atalak</div>
+            <div class="sidebar-item" onclick="showSection('motion-types')">Higidura motak</div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Transmisio-mekanismoak</div>
+            <div class="sidebar-item" onclick="showSection('levers')">Palankak</div>
+            <div class="sidebar-item" onclick="showSection('pulleys')">Poleak</div>
+            <div class="sidebar-item" onclick="showSection('gears')">Engranajeak</div>
+            <div class="sidebar-item" onclick="showSection('chain-drive')">Kate-transmisioa</div>
+            <div class="sidebar-item" onclick="showSection('belt-drive')">Uhal-transmisioa</div>
+            <div class="sidebar-item" onclick="showSection('worm-gear')">Torloju amaigabea</div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Transformazio-mekanismoak</div>
+            <div class="sidebar-item" onclick="showSection('rack-pinion')">Kremalera eta pinoia</div>
+            <div class="sidebar-item" onclick="showSection('cam')">Kamak eta eszentrikoak</div>
+            <div class="sidebar-item" onclick="showSection('crankshaft')">Biela eta biradera</div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Aplikazio Errealak</div>
+            <div class="sidebar-item" onclick="showSection('steam-engine')">Lurrun-makina</div>
+            <div class="sidebar-item" onclick="showSection('gas-engine')">Gasolina-motorra</div>
+            <div class="sidebar-item" onclick="showSection('bicycle')">Bizikletaren mekanika</div>
+        </div>
+
+        <div class="sidebar-section">
+            <div class="sidebar-title">Ebaluazioa</div>
+            <div class="sidebar-item" onclick="showSection('exercises')">Ariketak</div>
+            <div class="sidebar-item" onclick="showSection('quiz')">Ezagutza galdetegia</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <section id="intro" class="section active">
+            <h1>Ongi etorri Mekanismo eta Makinak ikastarora</h1>
+            <div class="info-box">
+                <p><strong>Ikastaroaren helburua:</strong> Makinek eta mekanismoek gure bizitza errazteko mugimendua eta indarra nola transmititzen eta eraldatzen duten ulertzea.</p>
+            </div>
+
+            <h2>Zer ikasiko duzu?</h2>
+            <ul>
+                <li>Makinek nola funtzionatzen duten eta zergatik murrizten duten ahalegina</li>
+                <li>Edozein makina-sistemaren oinarrizko atalak</li>
+                <li>Mekanismo mota desberdinak nola aztertu</li>
+                <li>Benetako aplikazioak autoetan, bizikletetan eta industria-ekipamenduetan</li>
+                <li>Abantaila mekanikoa arautzen duten erlazio matematikoak</li>
+            </ul>
+
+            <h2>Ikastaroaren egitura</h2>
+            <p>Ikastaro hau hiru atal nagusitan antolatuta dago:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atala</th>
+                        <th>Gaiak</th>
+                        <th>Ardatza</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Oinarriak</strong></td>
+                        <td>Definizioak, makinaren atalak, higidura motak</td>
+                        <td>Oinarria</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transmisioa</strong></td>
+                        <td>Palankak, poleak, engranajeak, uhalak, kateak</td>
+                        <td>Higidura transmititzea</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Transformazioa</strong></td>
+                        <td>Kremalera, kamak, biradera</td>
+                        <td>Higidura bihurtzea</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="showSection('definitions')">Hasi ikasten →</button>
+                <button class="btn btn-secondary" onclick="showSection('exercises')">Ikusi Ariketak</button>
+            </div>
+        </section>
+
+        <section id="definitions" class="section">
+            <h1>Funtsezko Definizioak</h1>
+
+            <h2>Zer da makina bat?</h2>
+            <div class="learning-card">
+                <p><strong>Definizioa:</strong> Makina bat lana egiteko behar den <strong>ahalegina murrizteko</strong> edo <strong>aplikatutako indarraren norabidea aldatzeko</strong> diseinatutako gailua da.</p>
+                <h3>Adibide arruntak:</h3>
+                <ul>
+                    <li>Garabia</li>
+                    <li>Hondeamakina</li>
+                    <li>Bizikleta</li>
+                    <li>Labana</li>
+                    <li>Pintzak</li>
+                    <li>Igogailua</li>
+                    <li>Robota</li>
+                </ul>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Chantier_de_construction%2C_Monastir%2C_Tunisie_-_29.jpg" alt="Eraikuntza-garabia karga astunak altxatzen" class="example-img" />
+                    <p class="example-label">Garabia</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Chantier_de_construction,_Monastir,_Tunisie_-_29.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Caterpillar_330B_Hydraulic_Excavator_bucket_and_arm_-_Hillsboro,_Oregon.JPG" alt="Hondeamakina beso hidraulikoarekin" class="example-img" />
+                    <p class="example-label">Hondeamakina</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Caterpillar_330B_Hydraulic_Excavator_bucket_and_arm_-_Hillsboro,_Oregon.JPG" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mountainbike.jpg" alt="Bizikleta katearekin eta engranajeekin" class="example-img" />
+                    <p class="example-label">Bizikleta</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Mountainbike.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/e/ea/Hand_tools.svg" alt="Hainbat tresna, labana eta pintzak barne" class="example-img" />
+                    <p class="example-label">Esku-erremintak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Hand_tools.svg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Zer da mekanismo bat?</h2>
+            <div class="learning-card">
+                <p><strong>Definizioa:</strong> Mekanismoa makinaren zati bat da, higidura eta indarra elementu eragiletik (motorra) elementu hartzailera (karga) <strong>transmititzen edo transformatzen</strong> duena.</p>
+                <p>Pentsa ezazu makinak funtziona dezan beharrezkoa den "konexio-pieza" gisa. Adibideak: kateak, engranajeak, uhalak eta poleak.</p>
+            </div>
+
+            <h2>Abantaila mekanikoa</h2>
+            <div class="learning-card">
+                <p><strong>Definizioa:</strong> Abantaila mekanikoa <strong>erresistentzia-indarraren eta aplikatutako indarraren</strong> arteko erlazioa da.</p>
+                <div class="formula-box">
+                    Abantaila Mekanikoa = Erresistentzia / Aplikatutako Indarra
+                </div>
+                <p>Abantaila mekaniko handiagoak esan nahi du indar gutxiago aplikatu behar duzula erresistentzia gainditzeko.</p>
+            </div>
+
+            <h2>Funtsezko Kontzeptuak</h2>
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Indarra (F) eta Erresistentzia (R)
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Indarra (F):</strong> Makinari aplikatzen diozun ahalegina.</p>
+                    <p><strong>Erresistentzia (R):</strong> Mugitzen edo altxatzen saiatzen ari zaren pisua edo karga.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Higidura Lineala eta Zirkularra
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Higidura Lineala:</strong> Lerro zuzeneko mugimendua (atzera-aurrera edo gora-behera).</p>
+                    <p><strong>Higidura Zirkularra:</strong> Ardatz baten inguruan biratzen edo bira egiten duen mugimendua.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    Transmisioa vs Transformazioa
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <p><strong>Transmisioa:</strong> Higidura mota bera sarreratik irteerara pasatzea (zirkularretik zirkularrera, edo linealetik linealera).</p>
+                    <p><strong>Transformazioa:</strong> Higidura mota bat beste batera bihurtzea (zirkularretik linealera, edo linealetik zirkularrera).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="machine-parts" class="section">
+            <h1>Makinaren atalak</h1>
+            <p>Makina orok hiru osagai nagusi ditu elkarrekin lanean:</p>
+
+            <h2>1. Elementu eragilea (Motorra)</h2>
+            <div class="learning-card">
+                <p><strong>Elementu eragileak</strong> hasierako indarra edo higidura ematen dio makina osoari. Izan daiteke:</p>
+                <ul>
+                    <li>Motor elektrikoa</li>
+                    <li>Gasolina/diesel motorra</li>
+                    <li>Giza giharren indarra (pedalei eragitea, bultzatzea)</li>
+                    <li>Indar naturalak (haizea, ur-korrontea)</li>
+                    <li>Lurrun-makina</li>
+                </ul>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Cut-away_version_of_an_electric_motor_%281%29.JPG/1024px-Cut-away_version_of_an_electric_motor_%281%29.JPG" alt="Motor elektrikoaren barne-osagaiak" class="example-img" />
+                    <p class="example-label">Motor Elektrikoa</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Cut-away_version_of_an_electric_motor_(1).JPG" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767110913/search_images/770843cd9d97d531dae235f6b8b2125e9e88d9b0.jpg" alt="Moore zilindro bakarreko gasolina motorra" class="example-img" />
+                    <p class="example-label">Gasolina Motorra</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Moore-single-cylinder-gasoline-engine.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1765562592/search_images/4ee834d9e9ce70c2afee16647c55a07875b67ff1.jpg" alt="Boulton eta Watt lurrun-makina 1784koa" class="example-img" />
+                    <p class="example-label">Lurrun Makina</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:SteamEngine_Boulton%26Watt_1784.png" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>2. Mekanismoa</h2>
+            <div class="learning-card">
+                <p><strong>Mekanismoak</strong> elementu eragilearen higidura transmititu eta/edo transformatu egiten du. Mekanismo arruntak:</p>
+                <ul>
+                    <li>Palankak</li>
+                    <li>Engranajeak</li>
+                    <li>Poleak</li>
+                    <li>Uhalak eta kateak</li>
+                    <li>Torlojuak eta biraderak</li>
+                </ul>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111953/search_images/cc0a15227fd4ac6c9e5f6439bbc2459c33074021.jpg" alt="Hainbat engranaje transmisioa erakusten" class="example-img" />
+                    <p class="example-label">Engranajeak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Gears.JPG" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Z-pulley.jpg/2560px-Z-pulley.jpg" alt="Polea sistema soka eta blokeekin" class="example-img" />
+                    <p class="example-label">Poleak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Z-pulley.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111952/search_images/928382d4d850f55d0a2a46814ce0eb2107e241bd.jpg" alt="Palanka mekanismoa euskarri eta besoekin" class="example-img" />
+                    <p class="example-label">Palankak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Voting_machine_lever.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>3. Elementu hartzailea (Karga)</h2>
+            <div class="learning-card">
+                <p><strong>Elementu hartzailea</strong> lan erabilgarria egiten duena da. Transformatutako higidura jasotzen du eta zerbait egiteko erabiltzen du. Adibideak:</p>
+                <ul>
+                    <li>Gurpilak (bizikleta edo auto batean)</li>
+                    <li>Ebaketa-orriak (zerra batean)</li>
+                    <li>Zulagailu-buka (zulagailu batean)</li>
+                    <li>Ponpa-helizea (ur-ponpa batean)</li>
+                </ul>
+            </div>
+
+            <div class="examples-grid">
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111952/search_images/2faaa2828b4c78cb70f8c32f2ebf9d5364057b12.jpg" alt="Mendiko bizikleta gurpilak erakusten" class="example-img" />
+                    <p class="example-label">Bizikleta</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Mountainbike.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111953/search_images/34ec52168b0d71cfdd99af8c81b02a808d7673ca.jpg" alt="Metal hotza mozteko zerra orria" class="example-img" />
+                    <p class="example-label">Ebaketa Orriak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Cold_Metal_Cutting_Saw.JPG" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111953/search_images/1b76edde1742aa7bc8d264b3667420f32efbea32.jpg" alt="Hormigoizko zulagailu-buka" class="example-img" />
+                    <p class="example-label">Zulagailu-bukak</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:Concrete_drill_bit.JPG" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+                <div class="example-item">
+                    <img src="https://pplx-res.cloudinary.com/image/upload/v1767111952/search_images/5d692676df336859729581eb3e489fab5227648a.jpg" alt="Ponparen bultzatzaile osagaia" class="example-img" />
+                    <p class="example-label">Ponpa Bultzatzailea</p>
+                    <div class="image-credit">
+                        📷 <a href="https://commons.wikimedia.org/wiki/File:02_Impeller.jpg" target="_blank">Wikimedia Commons</a>
+                        | <span class="license-badge">CC-BY-SA 3.0</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Adibidea: Bizikleta</h2>
+            <div class="example-box">
+                <p><strong>1. Elementu eragilea:</strong> Zure giharrak pedalei bultzatzen</p>
+                <p><strong>2. Mekanismoa:</strong> Pedalkadaren mugimendua transmititzen duten katea eta platerak</p>
+                <p><strong>3. Elementu hartzailea:</strong> Biratu eta bizikleta aurrera mugitzen duten gurpilak</p>
+            </div>
+        </section>
+
+        <section id="motion-types" class="section">
+            <h1>Higidura Motak Makinetan</h1>
+            <p>Makinek lau higidura mota nagusi sor edo erabil ditzakete:</p>
+
+            <h2>1. Higidura Lineala</h2>
+            <div class="learning-card">
+                <p><strong>Lerro zuzenean</strong> norabide batean egindako mugimendua.</p>
+                <p><strong>Adibideak:</strong> Igogailu bat gora, pistoi bat zilindro batean, ate bat irristatzen.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1767110913/search_images/e6372bf55241939fc1fef2807c41c34dda377566.jpg" alt="Igogailuko ateak higidura lineal bertikala erakusten" class="course-image" />
+                <p class="image-caption">Higidura lineala - igogailua bertikalki gora eta behera mugitzen</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/Category:Elevator_doors" target="_blank">Wikimedia Commons</a>
+                    | <span class="license-badge">CC-BY-SA 3.0</span>
+                </div>
+            </div>
+
+            <h2>2. Higidura Zirkularra (Birakaria)</h2>
+            <div class="learning-card">
+                <p>Ardatz finko baten inguruan <strong>biratzen</strong> duen mugimendua.</p>
+                <p><strong>Adibideak:</strong> Gurpil bat biratzen, engranaje bat, haizagailuaren helizeak.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1767110914/search_images/438b7c010b34155603db810ecf8104659561f530.jpg" alt="Sabaiko haizagailua higidura zirkularra erakusten" class="course-image" />
+                <p class="image-caption">Higidura zirkularra - haizagailuaren helizeak ardatz finko baten inguruan</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Rotating_three_blade_ceiling_fan.jpg" target="_blank">Wikimedia Commons</a>
+                    | <span class="license-badge">CC-BY-SA 3.0</span>
+                </div>
+            </div>
+
+            <h2>3. Higidura Alternatiboa</h2>
+            <div class="learning-card">
+                <p>Atzera eta aurrera edo gora eta behera doan <strong>higidura lineala</strong>.</p>
+                <p><strong>Adibideak:</strong> Auto baten motorreko pistoia, haizetako-garbigailuak, josteko makinaren orratza.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1767110913/search_images/a28c26fa682def3e0f91dde6cc172839c23f9cc8.jpg" alt="Pistoia DAT motorrean aurrera eta atzera mugitzen" class="course-image" />
+                <p class="image-caption">Higidura alternatiboa - pistoia zilindro baten barruan</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Piston_of_DAT_engine.jpg" target="_blank">Wikimedia Commons</a>
+                    | <span class="license-badge">CC-BY-SA 3.0</span>
+                </div>
+            </div>
+
+            <h2>4. Higidura Oszilatzailea</h2>
+            <div class="learning-card">
+                <p>Atzera eta aurrera doan <strong>higidura zirkularra</strong>, baina bira osoa osatu gabe.</p>
+                <p><strong>Adibideak:</strong> Pendulu bat kulunkan, palanka bat batera eta bestera.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Simple_pendulum_height.svg/1046px-Simple_pendulum_height.svg.png" alt="Pendulu sinplea oszilazioa erakusten" class="course-image" />
+                <p class="image-caption">Higidura oszilatzailea - pendulua kulunkan</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Simple_pendulum_height.svg" target="_blank">Wikimedia Commons</a>
+                    | <span class="license-badge">CC-BY-SA 3.0</span>
+                </div>
+            </div>
+
+            <h2>Higidura Erlazioak</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sarrerako Higidura</th>
+                        <th>Irteerako Higidura</th>
+                        <th>Mekanismo Mota</th>
+                        <th>Adibidea</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Zirkularra</td>
+                        <td>Zirkularra</td>
+                        <td>Transmisioa</td>
+                        <td>Engranajeak, uhalak</td>
+                    </tr>
+                    <tr>
+                        <td>Lineala</td>
+                        <td>Lineala</td>
+                        <td>Transmisioa</td>
+                        <td>Palanka</td>
+                    </tr>
+                    <tr>
+                        <td>Zirkularra</td>
+                        <td>Lineala</td>
+                        <td>Transformazioa</td>
+                        <td>Biela eta biradera</td>
+                    </tr>
+                    <tr>
+                        <td>Lineala</td>
+                        <td>Zirkularra</td>
+                        <td>Transformazioa</td>
+                        <td>Kremalera eta pinoia</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="levers" class="section">
+            <h1>Palankak: Makina Sinpleak</h1>
+            <p>Palanka makina sinple eta erabilgarrienetako bat da. <strong>"Emaidazu palanka bat eta euskarri bat, eta mundua mugituko dut" — Arkimedes</strong></p>
+
+            <h2>Zer da palanka bat?</h2>
+            <div class="learning-card">
+                <p>Palanka <strong>barra zurrun</strong> bat da, <strong>euskarri-puntu (edo fulkru)</strong> baten inguruan biratzen duena. Zertarako balio du?</p>
+                <ul>
+                    <li>Objektu bat mugitzeko behar den ahalegina murrizteko</li>
+                    <li>Mugitutako distantzia handitzeko</li>
+                    <li>Aplikatutako indarraren norabidea aldatzeko</li>
+                </ul>
+            </div>
+
+            <h2>Hiru palanka motak</h2>
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Lever_%28PSF%29.svg/640px-Lever_%28PSF%29.svg.png" alt="Hiru palanka motak - Lehen, Bigarren eta Hirugarren Mailakoak" class="course-image" />
+                <p class="image-caption">Hiru palanka motak: euskarria, indarra eta erresistentzia posizioen arabera</p>
+                <div class="image-credit">
+                    📷 <a href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Lever_%28PSF%29.svg/640px-Lever_%28PSF%29.svg.png" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Palankaren legea</h2>
+            <div class="formula-box">
+                F × dF = R × dR
+            </div>
+            <div class="learning-card">
+                <p><strong>Non:</strong></p>
+                <ul>
+                    <li><strong>F</strong> = Aplikatutako indarra (Potentzia)</li>
+                    <li><strong>dF</strong> = Euskarritik indarrera dagoen distantzia (Potentzia-besoa)</li>
+                    <li><strong>R</strong> = Erresistentzia (Karga)</li>
+                    <li><strong>dR</strong> = Euskarritik erresistentziara dagoen distantzia (Erresistentzia-besoa)</li>
+                </ul>
+            </div>
+
+            <h2>Hiru palanka motak</h2>
+
+            <h3>Lehen mailako palanka</h3>
+            <div class="learning-card">
+                <p><strong>Posizioa:</strong> Euskarria indarraren eta erresistentziaren <strong>artean</strong> dago.</p>
+                <p><strong>Ezaugarria:</strong> Indarra biderkatu ETA norabidea alda dezake.</p>
+                <p><strong>Adibideak:</strong> Zabua, palanka, artaziak, mailuaren atzealdea.</p>
+                <div class="formula-box">
+                    ⚪ --- F ⚫ R ---
+                    (Euskarria erdian)
+                </div>
+            </div>
+
+            <h3>Bigarren mailako palanka</h3>
+            <div class="learning-card">
+                <p><strong>Posizioa:</strong> Erresistentzia euskarriaren eta indarraren <strong>artean</strong> dago.</p>
+                <p><strong>Ezaugarria:</strong> Beti biderkatzen du indarra (errazagoa da altxatzea).</p>
+                <p><strong>Adibideak:</strong> Eskorga, intxaur-hauskailua, botila-irekigailua.</p>
+                <div class="formula-box">
+                    F --- ⚫ R --- ⚪
+                    (Erresistentzia erdian)
+                </div>
+            </div>
+
+            <h3>Hirugarren mailako palanka</h3>
+            <div class="learning-card">
+                <p><strong>Posizioa:</strong> Indarra euskarriaren eta erresistentziaren <strong>artean</strong> dago.</p>
+                <p><strong>Ezaugarria:</strong> Distantzia handitzen du (abantaila mekaniko txikiagoa).</p>
+                <p><strong>Adibideak:</strong> Arrantza-kanabera, pintzak, besaurrea.</p>
+                <div class="formula-box">
+                    R --- ⚫ F --- ⚪
+                    (Indarra erdian)
+                </div>
+            </div>
+
+            <h2>Palanken abantaila mekanikoa</h2>
+            <div class="learning-card">
+                <div class="formula-box">
+                    Abantaila Mekanikoa = dF / dR
+                </div>
+                <p><strong>Printzipioa:</strong> Zenbat eta luzeagoa izan zure potentzia-besoa (dF) erresistentzia-besoarekiko (dR), orduan eta handiagoa izango da abantaila, eta indar gutxiago aplikatu beharko duzu.</p>
+            </div>
+
+            <h2>Ariketa adibidea</h2>
+            <div class="example-box">
+                <p><strong>Arazoa:</strong> 200 kg-ko harri bat altxatu nahi duzu 4 metroko palanka batekin, eta euskarria harritik metro batera jarri duzu. Zenbat indar aplikatu behar duzu?</p>
+                <p><strong>Irtenbidea:</strong></p>
+                <ul>
+                    <li>dR = 1 m (erresistentziara distantzia)</li>
+                    <li>dF = 3 m (indarrera distantzia - kontuz, palanka osoa 4m bada eta dR 1m bada, dF = 3m da)</li>
+                    <li>R = 200 kg</li>
+                    <li>F = (R × dR) / dF = (200 × 1) / 3 = 66.7 kg</li>
+                </ul>
+                <p><strong>Erantzuna:</strong> 66.7 kg-ko indarra bakarrik aplikatu behar duzu!</p>
+            </div>
+        </section>
+
+        <section id="pulleys" class="section">
+            <h1>Poleak: erraztasunez altxatzen</h1>
+
+            <h2>Zer da polea bat?</h2>
+            <div class="learning-card">
+                <p>Polea (edo txirrika) soka edo kable bati eusten dion <strong>ildo bat duen gurpila</strong> da. Ardatz baten inguruan biratzen du eta zertarako balio du?</p>
+                <ul>
+                    <li>Aplikatutako indarraren norabidea aldatzeko</li>
+                    <li>Objektu astunak altxatzeko ahalegina murrizteko</li>
+                    <li>Higidura eta potentzia transmititzeko</li>
+                </ul>
+            </div>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Four_pulleys.svg" alt="Polipasto sistema hainbat polearekin" class="course-image" />
+                <p class="image-caption">Polipasto sistema - polea anitzek karga astunak altxatzeko indarra murrizten dute</p>
+                <div class="image-credit">
+                    📷 <a href="https://eu.wikipedia.org/wiki/Fitxategi:Four_pulleys.svg" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Polea finkoa</h2>
+            <div class="learning-card">
+                <p><strong>Ezaugarria:</strong> Polea euskarri finko bati lotuta dago eta ez da mugitzen.</p>
+                <p><strong>Abantaila:</strong> Indarraren norabidea aldatzen du (errazagoa da behera tiratzea gora altxatzea baino).</p>
+                <p><strong>Abantaila Mekanikoa:</strong> 1 (ez du indarra murrizten, baina erosoagoa da).</p>
+                <div class="formula-box">
+                    F = R
+                </div>
+            </div>
+
+            <h2>Polea mugikorra (Polipastoa)</h2>
+            <div class="learning-card">
+                <p><strong>Ezaugarria:</strong> Polea finkoen eta mugikorren konbinazioak erabiltzen ditu.</p>
+                <p><strong>Abantaila:</strong> Nabarmen murrizten du objektuak altxatzeko behar den indarra.</p>
+                <div class="formula-box">
+                    F = R / n
+                </div>
+                <p><strong>Non n = eusten duten soka kopurua</strong></p>
+            </div>
+
+            <h2>Polea sistemen adibideak</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sistema mota</th>
+                        <th>Soka kopurua</th>
+                        <th>Abantaila mekanikoa</th>
+                        <th>100 kg altxatzeko indarra</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Finko bakarra</td>
+                        <td>1</td>
+                        <td>1</td>
+                        <td>100 kg</td>
+                    </tr>
+                    <tr>
+                        <td>1 mugikorra</td>
+                        <td>2</td>
+                        <td>2</td>
+                        <td>50 kg</td>
+                    </tr>
+                    <tr>
+                        <td>2 mugikor</td>
+                        <td>4</td>
+                        <td>4</td>
+                        <td>25 kg</td>
+                    </tr>
+                    <tr>
+                        <td>3 mugikor</td>
+                        <td>6</td>
+                        <td>6</td>
+                        <td>16.7 kg</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="success-box">
+                <p><strong>Gogoratu:</strong> Zenbat eta polea gehiago izan sisteman, orduan eta indar gutxiago aplikatu behar duzu, baina soka gehiago "bildu" beharko duzu!</p>
+            </div>
+        </section>
+
+        <section id="gears" class="section">
+            <h1>Engranajeak: potentzia transmisio zehatza</h1>
+
+            <h2>Zer da engranaje bat?</h2>
+            <div class="learning-card">
+                <p>Engranajea beste batekin ahokatzen den <strong>hortzdun gurpila</strong> da, honetarako:</p>
+                <ul>
+                    <li>Ardatzen artean higidura birakaria transmititzeko</li>
+                    <li>Biraketa-abiadura aldatzeko</li>
+                    <li>Biraketa-noranzkoa aldatzeko</li>
+                    <li>Indar handiak irristatu gabe transmititzeko</li>
+                </ul>
+            </div>
+
+            <div class="image-container">
+                <img src="https://pplx-res.cloudinary.com/image/upload/v1763195424/search_images/ef3644d82dbb92e95d0555443e0fa9e400b77dd1.jpg" alt="Engranaje motak - zuzenak, konikoak eta helikoidalak" class="course-image" />
+                <p class="image-caption">Engranaje motak: zuzenak (ardatz paraleloak), konikoak (ardatz perpendikularrak) eta helikoidalak</p>
+                <div class="image-credit">
+                    📷 <a href="https://engineersguidebook.com/types-of-gears-addvantages-disadvantages/" target="_blank">engineersguidebook.com/</a>
+                    | <span class="license-badge">Copyright</span>
+                </div>
+            </div>
+
+            <h2>Engranajeen ezaugarriak</h2>
+            <ul>
+                <li><strong>Ez du irrist egiten:</strong> Hortzak ezin hobeto ahokatzen dira.</li>
+                <li><strong>Norabidea alderantzikatu:</strong> Bi engranaje elkartzen direnean, kontrako noranzkoan biratzen dute.</li>
+                <li><strong>Abiadura-erlazioak:</strong> Hortz kopuruen arteko erlazioak zehazten du abiadura aldaketa.</li>
+            </ul>
+
+            <h2>Transmisio erlazioa</h2>
+            <div class="formula-box">
+                i = N₂ / N₁ = Z₁ / Z₂
+            </div>
+            <div class="learning-card">
+                <p><strong>Non:</strong></p>
+                <ul>
+                    <li><strong>i</strong> = Transmisio-erlazioa</li>
+                    <li><strong>N₁</strong> = Engranaje eragilearen abiadura (rpm)</li>
+                    <li><strong>N₂</strong> = Engranaje eraginaren abiadura (rpm)</li>
+                    <li><strong>Z₁</strong> = Engranaje eragilearen hortz kopurua</li>
+                    <li><strong>Z₂</strong> = Engranaje eraginaren hortz kopurua</li>
+                </ul>
+            </div>
+
+            <h2>Engranajeen sailkapena</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mota</th>
+                        <th>Erlazioa (i)</th>
+                        <th>Ondorioa</th>
+                        <th>Adibidea</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Biderkatzailea</strong></td>
+                        <td>i > 1</td>
+                        <td>Irteera sarrera baino azkarragoa</td>
+                        <td>Handiak txikia mugitzen du</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neutroa</strong></td>
+                        <td>i = 1</td>
+                        <td>Abiadura berdina</td>
+                        <td>Engranaje berdinak</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Murriztailea</strong></td>
+                        <td>i < 1</td>
+                        <td>Irteera sarrera baino motelagoa</td>
+                        <td>Txikiak handia mugitzen du</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Engranaje motak</h2>
+            <h3>Engranaje zuzenak</h3>
+            <div class="learning-card">
+                <p>Ohikoenak dira, hortz zuzenak dituzte. Ardatz paraleloetarako erabiltzen dira.</p>
+            </div>
+
+            <h3>Engranaje konikoak</h3>
+            <div class="learning-card">
+                <p>Kono formakoak, hortz angeluarrekin. Ardatz perpendikularretarako erabiltzen dira.</p>
+            </div>
+
+            <h3>Engranaje helikoidalak</h3>
+            <div class="learning-card">
+                <p>Hortz makurrak dituzte. Zuzenak baino isilagoak eta leunagoak dira.</p>
+            </div>
+
+            <h2>Adibidea: Kalkulua</h2>
+            <div class="example-box">
+                <p><strong>Arazoa:</strong> Motor batek 20 hortzeko engranaje bat mugitzen du 1000 rpm-ra. Honek 50 hortzeko beste bat mugitzen du. Zein da irteerako abiadura?</p>
+                <p><strong>Irtenbidea:</strong></p>
+                <ul>
+                    <li>i = Z₁ / Z₂ = 20 / 50 = 0.4</li>
+                    <li>N₂ = N₁ × i = 1000 × 0.4 = 400 rpm</li>
+                </ul>
+                <p><strong>Erantzuna:</strong> Irteerako engranajea 400 rpm-ra dabil (motelago).</p>
+            </div>
+        </section>
+
+        <section id="chain-drive" class="section">
+            <h1>Kate bidezko transmisioa</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/e/e9/Morse_chain.jpg" alt="Kate transmisioa pinoiekin" class="course-image" />
+                <p class="image-caption">Kate bidezko sistema, pinoiak konektatuz</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Morse_chain.jpg" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Nola funtzionatzen du?</h2>
+            <div class="learning-card">
+                <p>Kate bidezko transmisioak bi ardatzetan dauden <strong>hortzdun gurpilak (pinoiak) lotzen dituen katea</strong> erabiltzen du. Kateak higidura pinoi batetik bestera eramaten du.</p>
+                <p><strong>Abantaila nagusia:</strong> Engranajeekin baino urrunago dauden ardatzen artean transmititu dezake mugimendua.</p>
+            </div>
+
+            <h2>Ezaugarriak</h2>
+            <ul>
+                <li><strong>Ez du irrist egiten:</strong> Hortzak ezin hobeto sartzen dira katean.</li>
+                <li><strong>Norabide bera:</strong> Bi pinoiek noranzko berean biratzen dute.</li>
+                <li><strong>Distantzia luzeak:</strong> Ardatz urrunetarako egokia.</li>
+                <li><strong>Potentzia:</strong> Indar handia transmititzeko bikaina.</li>
+            </ul>
+
+            <h2>Transmisio erlazioa</h2>
+            <div class="formula-box">
+                i = N₂ / N₁ = Z₁ / Z₂
+            </div>
+            <p>Formula bera da! Hortz kopuruak agintzen du.</p>
+
+            <h2>Aplikazioak</h2>
+            <ul>
+                <li>Bizikletak</li>
+                <li>Motozikletak</li>
+                <li>Ate automatikoak</li>
+                <li>Garraio-zintak</li>
+                <li>Industria-makineria</li>
+            </ul>
+        </section>
+
+        <section id="belt-drive" class="section">
+            <h1>Uhal eta polea transmisioa</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Belt_drive_systen_01.JPG" alt="Uhal eta polea sistema" class="course-image" />
+                <p class="image-caption">Uhal bidezko sistema polea anitzekin</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Belt_drive_systen_01.JPG" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Nola funtzionatzen du?</h2>
+            <div class="learning-card">
+                <p>Uhal bidezko transmisioak <strong>uhal laua edo trapezoidala</strong> erabiltzen du bi polea edo gehiago lotzeko. Uhalaren eta poleen arteko marruskadurak higidura transmititzen du.</p>
+            </div>
+
+            <h2>Ezaugarriak</h2>
+            <ul>
+                <li><strong>Malgua:</strong> Ardatzak ez badaude guztiz lerrokatuta ere funtzionatzen du.</li>
+                <li><strong>Irrist egin dezake:</strong> Karga gehiegizkoa bada, irrist egiten du (segurtasun neurria da).</li>
+                <li><strong>Isila:</strong> Engranajeak edo kateak baino isilagoa da.</li>
+            </ul>
+
+            <h2>Transmisio erlazioa</h2>
+            <div class="formula-box">
+                i = N₂ / N₁ = D₁ / D₂
+            </div>
+            <div class="learning-card">
+                <p><strong>Non D = Polearen Diametroa</strong></p>
+                <p>Diametroen arteko erlazioak zehazten du abiadura.</p>
+            </div>
+
+            <h2>Aplikazio arruntak</h2>
+            <ul>
+                <li>Garbigailuak</li>
+                <li>Haizagailuak</li>
+                <li>Industria-motorrak</li>
+                <li>Zulagailuak</li>
+                <li>Aire-konpresoreak</li>
+            </ul>
+
+            <h2>Adibidea</h2>
+            <div class="example-box">
+                <p><strong>Arazoa:</strong> 1500 rpm-ra dabilen motor batek 10 cm-ko polea du. Honek 30 cm-ko polea duen tornu bat mugitzen du. Zein abiaduratan dabil tornua?</p>
+                <p><strong>Irtenbidea:</strong></p>
+                <ul>
+                    <li>i = D₁ / D₂ = 10 / 30 = 0.33</li>
+                    <li>N₂ = N₁ × i = 1500 × 0.33 = 500 rpm</li>
+                </ul>
+                <p><strong>Erantzuna:</strong> Tornua 500 rpm-ra biraka dabil.</p>
+            </div>
+        </section>
+
+        <section id="worm-gear" class="section">
+            <h1>Torloju amaigabea eta koroa</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Schnecke10.gif" alt="Torloju amaigabea eta koroa sistema" class="course-image" />
+                <p class="image-caption">Torloju amaigabea ardatz perpendikularren arteko transmisiorako</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Schnecke10.gif" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Zer da?</h2>
+            <div class="learning-card">
+                <p>Torloju amaigabearen sistema <strong>torloju formako ardatz bat</strong> da, <strong>hortzdun gurpil (koroa)</strong> batekin ahokatzen dena. Ardatz perpendikularren artean higidura transmititzeko erabiltzen da.</p>
+            </div>
+
+            <h2>Funtsezko ezaugarriak</h2>
+            <ul>
+                <li><strong>Ardatz perpendikularrak:</strong> 90 gradutan daude.</li>
+                <li><strong>Abiadura murrizketa handia:</strong> Abantaila mekaniko oso handia ematen du.</li>
+                <li><strong>Ez-itzulgarria:</strong> Normalean ezin da alderantziz gidatu (segurtasunerako ona).</li>
+                <li><strong>Doitasuna:</strong> Mugimendu zehatzak kontrolatzeko ona.</li>
+            </ul>
+
+            <h2>Transmisio erlazioa</h2>
+            <div class="formula-box">
+                i = N₂ / N₁ = 1 / Z
+            </div>
+            <div class="learning-card">
+                <p><strong>Non Z = Koroaren hortz kopurua</strong></p>
+                <p>Torlojuaren bira oso bakoitzeko, koroak hortz bakar bat aurreratzen du!</p>
+            </div>
+
+            <h2>Aplikazioak</h2>
+            <ul>
+                <li>Igogailu sistemak</li>
+                <li>Gitarraren klabijak</li>
+                <li>Ibilgailuen direkzio-sistemak</li>
+            </ul>
+
+            <div class="success-box">
+                <p><strong>Abantaila:</strong> Torloju amaigabeak edozein sistema mekanikoren abantaila mekanikorik handiena ematen du!</p>
+            </div>
+        </section>
+
+        <section id="rack-pinion" class="section">
+            <h1>Kremalera eta pinoia: zirkularretik linealera</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/68/Rack_and_pinion_animation.gif" alt="Kremalera eta pinoia animazioa" class="course-image" />
+                <p class="image-caption">Kremalera eta pinoia higidura zirkularra lineal bihurtzen</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Rack_and_pinion_animation.gif" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Zer da?</h2>
+            <div class="learning-card">
+                <p>Mekanismo honek <strong>higidura zirkularra lineal bihurtzen du (edo alderantziz)</strong>.</p>
+                <ul>
+                    <li><strong>Pinoia:</strong> Hortzdun gurpil txikia (engranajea).</li>
+                    <li><strong>Kremalera:</strong> Barra zuzen bat, hortzak dituena.</li>
+                </ul>
+            </div>
+
+            <h2>Nola funtzionatzen du</h2>
+            <p>Pinoiak biratzen duenean, kremaleraren hortzak bultzatzen ditu, kremalera lerro zuzenean mugiaraziz.</p>
+
+            <h2>Aplikazioak</h2>
+            <ul>
+                <li>Ate lerragarri automatikoak</li>
+                <li>Aparkalekuko hesiak</li>
+                <li>Autoen direkzioa</li>
+                <li>Mikroskopioen fokuratze-mekanismoak</li>
+                <li>Trena (kremailera-trenak)</li>
+            </ul>
+        </section>
+
+        <section id="cam" class="section">
+            <h1>Kamak eta eszentrikoak: higidura konplexua</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Nockenwelle_ani.gif" alt="Kama eta jarraitzailea" class="course-image" />
+                <p class="image-caption">Kama eta jarraitzailea higidura zirkularra oszilatzaile bihurtzen</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Nockenwelle_ani.gif" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Zer da kama bat?</h2>
+            <div class="learning-card">
+                <p>Kama <strong>profil berezia duen elementu birakaria</strong> da. Higidura zirkularra higidura lineal edo oszilatzaile konplexu bihurtzen du.</p>
+                <p>Kamaren formak zehazten du jarraitzailearen (bultzatzen duen elementuaren) mugimendua.</p>
+            </div>
+
+            <h2>Osagaiak</h2>
+            <ul>
+                <li><strong>Kama:</strong> profila duen zati birakaria.</li>
+                <li><strong>Jarraitzailea:</strong> Kamarekin kontaktuan dagoen eta haren mugimendua jarraitzen duen elementua.</li>
+            </ul>
+
+            <h2>Eszentrikoa</h2>
+            <div class="learning-card">
+                <p>Eszentrikoa zirkulu formakoa da, baina bere biraketa-ardatza ez dago zentroan, desplazatuta baizik. Gora-beherako mugimendu leuna sortzen du.</p>
+            </div>
+
+            <h2>Aplikazio arruntak</h2>
+            <ul>
+                <li><strong>Autoen motorrak:</strong> Balbulak une zehatzean ireki eta ixteko (kama-ardatza).</li>
+                <li><strong>Josteko makinak:</strong> Orratzaren mugimendua.</li>
+                <li><strong>Sarrailak:</strong> Irekiera eta itxiera kontrolatzeko.</li>
+            </ul>
+        </section>
+
+        <section id="crankshaft" class="section">
+            <h1>Biela eta biradera: linealetik zirkularrera</h1>
+
+            <h2>Zer da?</h2>
+            <div class="learning-card">
+                <p>Mekanismo honek <strong>higidura lineala (atzera-aurrera) zirkular (biraketa)</strong> bihurtzen du.</p>
+                <ul>
+                    <li><strong>Biradera:</strong> Ardatz birakari bati lotutako besoa.</li>
+                    <li><strong>Biela:</strong> Biradera elementu mugikorrarekin (pistoiarekin adibidez) lotzen duen barra.</li>
+                </ul>
+            </div>
+
+            <h2>Nola funtzionatzen du</h2>
+            <p>Pistoia joan-etorrian dabilenean, bielak biraderari bultzatzen dio, eta honek biratu egiten du.</p>
+
+            <h2>Aplikazio errealak</h2>
+            <ul>
+                <li><strong>Autoen motorrak:</strong> Pistoiek gora eta behera egiten dute, birabarkia biraraziz.</li>
+                <li><strong>Lurrun-trenak:</strong> Lurrunak bultzada lineala ematen du, gurpilak biraraziz.</li>
+                <li><strong>Josteko makinak:</strong> Eskuzko biraderak orratzaren gora-behera sortzen du.</li>
+            </ul>
+
+            <h2>Birabarkia (Crankshaft)</h2>
+            <div class="learning-card">
+                <p>Biradera anitz ardatz berean konbinatzen direnean, <strong>birabarkia</strong> deitzen zaio. Hau ezinbestekoa da motorretan!</p>
+            </div>
+        </section>
+
+        <section id="steam-engine" class="section">
+            <h1>Lurrun-makina: Sistema Oso Bat</h1>
+
+            <h2>Garrantzi historikoa</h2>
+            <div class="learning-card">
+                <p>James Wattek lurrun-makina modernoa garatu zuen 1769an. Lehenengo benetako <strong>motorra</strong> izan zen eta Industria Iraultzaren bultzatzaile nagusia.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/d/dc/Steam_locomotive_work.gif" alt="Lurrun-tren historikoa" class="course-image" />
+                <p class="image-caption">Lurrun-tren klasikoa galdara eta biela-biradera sistemarekin</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Steam_locomotive_work.gif" target="_blank">Wikimedia</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Nola funtzionatzen du</h2>
+            <ol>
+                <li><strong>Erregaia:</strong> Ikatza edo egurra erretzen da labean.</li>
+                <li><strong>Ura irakiten:</strong> Beroak ura irakiten du galdaran, lurruna sortuz.</li>
+                <li><strong>Lurrunaren hedapena:</strong> Presio altuko lurruna zilindroan sartzen da.</li>
+                <li><strong>Pistoiaren mugimendua:</strong> Lurrunak pistoia bultzatzen du linealki.</li>
+                <li><strong>Bihurketa mekanikoa:</strong> Biela-biraderak higidura lineala gurpilen biraketa bihurtzen du.</li>
+            </ol>
+        </section>
+
+        <section id="gas-engine" class="section">
+            <h1>Gasolina-motorra: potentzia modernoa</h1>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/4-Stroke-Engine.gif" alt="Lau aldiko motorra" class="course-image" />
+                <p class="image-caption">Gasolina-motor baten lau aldiak: sarrera, konpresioa, eztanda eta ihesa</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:4-Stroke-Engine.gif" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Lau aldiko zikloa</h2>
+            <p>Zilindro bakoitzak lau mugimendu egiten ditu:</p>
+
+            <h3>1. Sarrera (Intake)</h3>
+            <div class="learning-card">
+                <p>Pistoia jaitsi egiten da, eta sarrera-balbula irekitzen da gasolina eta aire nahasketa sartzeko.</p>
+            </div>
+
+            <h3>2. Konpresioa</h3>
+            <div class="learning-card">
+                <p>Pistoia igo egiten da, nahasketa konprimituz. Balbulak itxita daude.</p>
+            </div>
+
+            <h3>3. Eztanda / Potentzia</h3>
+            <div class="learning-card">
+                <p>Bujiak txinparta sortzen du, nahasketa leherraraziz. Gasen hedapenak pistoia indarrez behera bultzatzen du.</p>
+            </div>
+
+            <h3>4. Ihesa (Exhaust)</h3>
+            <div class="learning-card">
+                <p>Pistoia berriro igotzen da, ihes-balbula irekitzen da eta erretako gasak kanporatzen dira.</p>
+            </div>
+        </section>
+
+        <section id="bicycle" class="section">
+            <h1>Bizikletaren mekanika</h1>
+
+            <h2>Giza-Indarrezko makina</h2>
+            <div class="learning-card">
+                <p>Bizikleta inoiz sortu den makina eraginkorrenetako bat da. Zure hanken indarrak mugitzen du.</p>
+                <p><strong>Eraginkortasuna:</strong> Zure indarraren %90 mugimendu bihurtzen da.</p>
+            </div>
+
+            <div class="image-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Derailleur_Bicycle_Drivetrain_labeled.svg" alt="Bizikleta transmisioa" class="course-image" />
+                <p class="image-caption">Bizikletaren kate eta plater sistema</p>
+                <div class="image-credit">
+                    📷 <a href="https://commons.wikimedia.org/wiki/File:Derailleur_Bicycle_Drivetrain_labeled.svg" target="_blank">Wikimedia.org</a>
+                    | <span class="license-badge">CC-BY-SA 4.0</span>
+                </div>
+            </div>
+
+            <h2>Engranaje erlazioak</h2>
+            <div class="learning-card">
+                <div class="formula-box">
+                    Erlazioa = Plater hortzak / Pinoi hortzak
+                </div>
+                <p>Erlazio altuagoak abiadura handiagoa ematen du (pedalkada gogorragoa).</p>
+                <p>Erlazio baxuagoak indar handiagoa ematen du (aldapetan igotzeko).</p>
+            </div>
+
+            <h2>Adibidea: Kalkulua</h2>
+            <div class="example-box">
+                <p><strong>Arazoa:</strong> 52 hortzeko platera eta 13 hortzeko pinoia dituzu. Pedalkada bat ematean, zenbat bira ematen ditu gurpilak?</p>
+                <p><strong>Erantzuna:</strong> 52 / 13 = 4. Gurpilak 4 buelta ematen ditu pedalkada bakoitzeko!</p>
+            </div>
+        </section>
+
+        <section id="exercises" class="section">
+            <h1>Ariketak</h1>
+            <p>Probatu zure ezagutzak:</p>
+
+            <h2>Palanka ariketak</h2>
+            <div class="exercise-question">
+                <div class="question-text">1. Palanka batean indar-besoa = 2m eta erresistentzia-besoa = 0.5m da. 200 kg altxatzeko, zenbat indar behar da?</div>
+                <input type="text" placeholder="Idatzi erantzuna (kg)" id="q1" />
+                <button class="btn btn-primary" onclick="checkExercise1()">Egiaztatu</button>
+                <div id="feedback1"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">2. Zein palanka motak du euskarria indarraren eta erresistentziaren artean?</div>
+                <div class="option" onclick="selectOption(this, 'lever2', 'First')">
+                    <input type="radio" name="lever2" value="First" /> Lehen mailakoa
+                </div>
+                <div class="option" onclick="selectOption(this, 'lever2', 'Second')">
+                    <input type="radio" name="lever2" value="Second" /> Bigarren mailakoa
+                </div>
+                <div class="option" onclick="selectOption(this, 'lever2', 'Third')">
+                    <input type="radio" name="lever2" value="Third" /> Hirugarren mailakoa
+                </div>
+                <button class="btn btn-primary" onclick="checkLever()">Egiaztatu</button>
+                <div id="feedbackLever"></div>
+            </div>
+
+            <h2>Engranaje ariketak</h2>
+            <div class="exercise-question">
+                <div class="question-text">3. 1000 rpm-ra dabilen motorrak 20 hortzeko engranajea mugitzen du. Honek 60 hortzeko bat mugitzen badu, zein da irteerako abiadura?</div>
+                <input type="text" placeholder="Idatzi erantzuna (rpm)" id="q3" />
+                <button class="btn btn-primary" onclick="checkExercise3()">Egiaztatu</button>
+                <div id="feedback3"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">4. Uhal-transmisioan polea eragilea 10 cm-koa da eta eragina 30 cm-koa. Eragilea 1500 rpm-ra badoa, zenbat da bestearen abiadura?</div>
+                <input type="text" placeholder="Idatzi erantzuna (rpm)" id="q4" />
+                <button class="btn btn-primary" onclick="checkExercise4()">Egiaztatu</button>
+                <div id="feedback4"></div>
+            </div>
+
+            <h2>Polea ariketak</h2>
+            <div class="exercise-question">
+                <div class="question-text">5. Polipasto batek 4 soka ditu kargari eusteko. Zenbat indar egin behar da 400 kg altxatzeko?</div>
+                <input type="text" placeholder="Idatzi erantzuna (kg)" id="q5" />
+                <button class="btn btn-primary" onclick="checkExercise5()">Egiaztatu</button>
+                <div id="feedback5"></div>
+            </div>
+
+            <h2>Torloju amaigabea</h2>
+            <div class="exercise-question">
+                <div class="question-text">6. Torloju amaigabea 1200 rpm-ra dabil eta koroak 30 hortz ditu. Zein da koroaren abiadura?</div>
+                <input type="text" placeholder="Idatzi erantzuna (rpm)" id="q6" />
+                <button class="btn btn-primary" onclick="checkExercise6()">Egiaztatu</button>
+                <div id="feedback6"></div>
+            </div>
+        </section>
+
+        <section id="quiz" class="section">
+            <h1>Ezagutza Galdetegia</h1>
+            <p>Egiaztatu ikasitakoa:</p>
+
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Aurrerapena</span>
+                    <span id="quizProgress">0/5</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizProgressBar"></div>
+                </div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">1. Zein da makinaren helburu nagusia?</div>
+                <div class="option" onclick="selectQuizOption(this, 'q1', 'A')">
+                    <input type="radio" name="q1" value="A" /> Ezerezetik mugimendua sortzea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q1', 'B')">
+                    <input type="radio" name="q1" value="B" /> Lana egiteko ahalegina murriztea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q1', 'C')">
+                    <input type="radio" name="q1" value="C" /> Pisua handitzea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q1', 'D')">
+                    <input type="radio" name="q1" value="D" /> Egindako lana txikitzea
+                </div>
+                <div id="quizFeedback1"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">2. Zein mekanismok bihurtzen du higidura zirkularra lineal?</div>
+                <div class="option" onclick="selectQuizOption(this, 'q2', 'A')">
+                    <input type="radio" name="q2" value="A" /> Engranajea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q2', 'B')">
+                    <input type="radio" name="q2" value="B" /> Polea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q2', 'C')">
+                    <input type="radio" name="q2" value="C" /> Kremalera eta pinoia
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q2', 'D')">
+                    <input type="radio" name="q2" value="D" /> Palanka
+                </div>
+                <div id="quizFeedback2"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">3. Polipasto baten abantaila mekanikoa honen araberakoa da:</div>
+                <div class="option" onclick="selectQuizOption(this, 'q3', 'A')">
+                    <input type="radio" name="q3" value="A" /> Polearen kolorea
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q3', 'B')">
+                    <input type="radio" name="q3" value="B" /> Eusten duten soka kopurua
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q3', 'C')">
+                    <input type="radio" name="q3" value="C" /> Sokaren materiala
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q3', 'D')">
+                    <input type="radio" name="q3" value="D" /> Polearen pisua
+                </div>
+                <div id="quizFeedback3"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">4. Hauetako zein da transformazio-mekanismo bat?</div>
+                <div class="option" onclick="selectQuizOption(this, 'q4', 'A')">
+                    <input type="radio" name="q4" value="A" /> Uhal-transmisioa
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q4', 'B')">
+                    <input type="radio" name="q4" value="B" /> Kate-transmisioa
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q4', 'C')">
+                    <input type="radio" name="q4" value="C" /> Biela eta biradera
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q4', 'D')">
+                    <input type="radio" name="q4" value="D" /> Engranaje trenak
+                </div>
+                <div id="quizFeedback4"></div>
+            </div>
+
+            <div class="exercise-question">
+                <div class="question-text">5. Torloju amaigabeak zer eskaintzen du?</div>
+                <div class="option" onclick="selectQuizOption(this, 'q5', 'A')">
+                    <input type="radio" name="q5" value="A" /> Oso abiadura handia
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q5', 'B')">
+                    <input type="radio" name="q5" value="B" /> Abiadura murrizketa eta abantaila mekaniko handia
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q5', 'C')">
+                    <input type="radio" name="q5" value="C" /> Ez du abantaila mekanikorik
+                </div>
+                <div class="option" onclick="selectQuizOption(this, 'q5', 'D')">
+                    <input type="radio" name="q5" value="D" /> Higidura itzulgarria
+                </div>
+                <div id="quizFeedback5"></div>
+            </div>
+
+            <button class="btn btn-success" onclick="submitQuiz()" style="margin-top: 2rem;">Bidali Galdetegia</button>
+            <div id="quizResults" style="margin-top: 2rem;"></div>
+        </section>
+
+    </main>
+</div>
+
+<script>
+    // Navigation functionality
+    function showSection(sectionId) {
+        // Hide all sections
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => section.classList.remove('active'));
+
+        // Show selected section
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Update sidebar
+        const items = document.querySelectorAll('.sidebar-item');
+        items.forEach(item => item.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    // Accordion functionality
+    function toggleAccordion(header) {
+        const item = header.parentElement;
+        item.classList.toggle('active');
+    }
+
+    // Exercise checking functions
+    function checkExercise1() {
+        const answer = parseFloat(document.getElementById('q1').value);
+        const correct = 50; // F = (200 × 0.5) / 2
+        const feedback = document.getElementById('feedback1');
+        
+        if (Math.abs(answer - correct) < 1) {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! F = (200 × 0.5) / 2 = 50 kg</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Ez da zehatza. Erabili formula: F = (R × dR) / dF = (200 × 0.5) / 2 = 50 kg</div>';
+        }
+    }
+
+    function checkLever() {
+        const selected = document.querySelector('input[name="lever2"]:checked');
+        const feedback = document.getElementById('feedbackLever');
+        
+        if (selected && selected.value === 'First') {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! Lehen mailako palankek euskarria erdian dute.</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Okerra. Lehen mailako palankek euskarria indarraren eta erresistentziaren artean dute.</div>';
+        }
+    }
+
+    function checkExercise3() {
+        const answer = parseFloat(document.getElementById('q3').value);
+        const correct = 333.33; // 1000 × (20/60)
+        const feedback = document.getElementById('feedback3');
+        
+        if (Math.abs(answer - correct) < 5) {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! Abiadura = 1000 × (20/60) ≈ 333.3 rpm</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Ez da zehatza. Erabili i = Z₁/Z₂ = 20/60, gero N₂ = 1000 × 0.33 ≈ 333.3 rpm</div>';
+        }
+    }
+
+    function checkExercise4() {
+        const answer = parseFloat(document.getElementById('q4').value);
+        const correct = 500; // 1500 × (10/30)
+        const feedback = document.getElementById('feedback4');
+        
+        if (Math.abs(answer - correct) < 5) {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! Abiadura = 1500 × (10/30) = 500 rpm</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Ez da zehatza. Erabili erlazioa = D₁/D₂ = 10/30, gero N₂ = 1500 × 0.33 = 500 rpm</div>';
+        }
+    }
+
+    function checkExercise5() {
+        const answer = parseFloat(document.getElementById('q5').value);
+        const correct = 100; // 400 / 4
+        const feedback = document.getElementById('feedback5');
+        
+        if (Math.abs(answer - correct) < 1) {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! Indarra = 400 / 4 = 100 kg</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Ez da zehatza. 4 sokak eusten dutenez, karga 4rekin zatitu: 400 / 4 = 100 kg</div>';
+        }
+    }
+
+    function checkExercise6() {
+        const answer = parseFloat(document.getElementById('q6').value);
+        const correct = 40; // 1200 / 30
+        const feedback = document.getElementById('feedback6');
+        
+        if (Math.abs(answer - correct) < 1) {
+            feedback.innerHTML = '<div class="feedback correct">✓ Zuzena! Abiadura = 1200 / 30 = 40 rpm</div>';
+        } else {
+            feedback.innerHTML = '<div class="feedback incorrect">✗ Ez da zehatza. Erabili i = 1/Z = 1/30, gero N₂ = 1200 × (1/30) = 40 rpm</div>';
+        }
+    }
+
+    // Quiz functions
+    function selectOption(element, groupName, value) {
+        const options = document.querySelectorAll(`input[name="${groupName}"]`);
+        options.forEach(opt => opt.checked = false);
+        const parent = element.closest('.option');
+        parent.classList.remove('selected');
+        element.querySelector('input').checked = true;
+        element.parentElement.classList.add('selected');
+    }
+
+    function selectQuizOption(element, questionName, value) {
+        const options = document.querySelectorAll(`input[name="${questionName}"]`);
+        options.forEach(opt => opt.checked = false);
+        const parents = document.querySelectorAll(`.option input[name="${questionName}"]`);
+        parents.forEach(p => p.parentElement.classList.remove('selected'));
+        element.querySelector('input').checked = true;
+        element.classList.add('selected');
+    }
+
+    const quizAnswers = {
+        'q1': 'B',
+        'q2': 'C',
+        'q3': 'B',
+        'q4': 'C',
+        'q5': 'B'
+    };
+
+    function submitQuiz() {
+        let score = 0;
+        for (let i = 1; i <= 5; i++) {
+            const qName = 'q' + i;
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const feedback = document.getElementById('quizFeedback' + i);
+            
+            if (selected) {
+                const answer = selected.value;
+                const correct = quizAnswers[qName];
+                
+                if (answer === correct) {
+                    score++;
+                    feedback.innerHTML = '<div class="feedback correct">✓ Zuzena!</div>';
+                } else {
+                    feedback.innerHTML = '<div class="feedback incorrect">✗ Okerra. Saiatu berriro!</div>';
+                }
+            } else {
+                feedback.innerHTML = '<div class="feedback incorrect">✗ Mesedez, aukeratu erantzun bat</div>';
+            }
+        }
+
+        const resultsDiv = document.getElementById('quizResults');
+        const percentage = (score / 5) * 100;
+        resultsDiv.innerHTML = `<div class="success-box"><strong>Zure emaitza: ${score}/5 (%${percentage})</strong><br/>${percentage >= 80 ? 'Lan bikaina!' : percentage >= 60 ? 'Ondo egina! Birpasatu materiala gehiago praktikatzeko.' : 'Jarraitu ikasten eta saiatu berriro!'}</div>`;
+    }
+
+    function showProgress() {
+        alert('Aurrerapen jarraipena laster! Ikasten ari zara: Mekanismoak eta Makinak\n\n✓ Osatutako atalak: Sarrera, Definizioak, Makinaren atalak\n⏳ Prozesuan: Transmisio-mekanismoak\n⬜ Ikusteko: Aplikazio errealak\n\nSegi horrela!');
+    }
+</script>
+
+<footer>
+    <div style="max-width: 1400px; margin: 0 auto;">
+        <strong>Mekanismoak eta Makinak Ikastaroa</strong> 
+        Sortzailea: <a href="https://berezuma.com" target="_blank">Beñat Erezuma</a>
+        | <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC-BY-SA 4.0</a>
+        
+    </div>
+</footer>
+
+</body>
+</html>
